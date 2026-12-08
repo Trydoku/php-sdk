@@ -293,7 +293,8 @@ echo $batch->links->zip;     // ZIP URL once the batch has completed, otherwise 
 
 $batch->isCompleted();    // true when status === "completed"
 $batch->isProcessing();   // true when status === "processing"
-$batch->isSetupPending(); // true for HTTP 202 GENERATION_SETUP_PENDING
+$batch->isSetupPending(); // true for HTTP 202 GENERATION_SETUP_PENDING or setupStatus "setup_pending"
+$batch->isSetupFailed();  // true when setupStatus is "setup_failed"; credits are refunded
 $batch->hasFailed();      // true when failedItems > 0
 
 foreach ($batch->items as $item) {
@@ -328,7 +329,7 @@ if ($batch->isCompleted() && !$batch->hasFailed()) {
 }
 ```
 
-Polling stops when the batch completes, when `status` or `setupStatus` is `"failed"`, or when `$maxAttempts` is used up. A **202 setup-pending** batch keeps polling. A failed **row** does not stop polling while other rows are still running.
+Polling stops when the batch completes, when `status` is `"failed"`, when setup failed (`isSetupFailed()`, `setupStatus` `"setup_failed"`), or when `$maxAttempts` is used up. A **202 setup-pending** batch keeps polling. A failed **row** does not stop polling while other rows are still running.
 
 `$maxAttempts` must be at least 1. `$intervalMs` must be zero or a positive number that fits in microseconds.
 

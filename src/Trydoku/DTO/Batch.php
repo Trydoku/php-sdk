@@ -132,7 +132,18 @@ final class Batch
      */
     public function isSetupPending(): bool
     {
-        return $this->code === 'GENERATION_SETUP_PENDING' || $this->setupStatus === 'pending';
+        return $this->code === 'GENERATION_SETUP_PENDING'
+            || in_array($this->setupStatus, ['setup_pending', 'pending'], true);
+    }
+
+    /**
+     * Whether generation setup failed (`setup_status` is `setup_failed`).
+     *
+     * No documents will be generated; the API refunds the credits.
+     */
+    public function isSetupFailed(): bool
+    {
+        return in_array($this->setupStatus, ['setup_failed', 'failed'], true);
     }
 
     /**

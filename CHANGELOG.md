@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.2] - 2026-12-08
+
+### Added
+- `Batch::isSetupFailed()` for batches whose generation setup failed
+
+### Fixed
+- Recognize the `setup_pending` and `setup_failed` values the API sends in `setup_status`. `waitForCompletion()` now returns a batch whose setup failed instead of polling until it times out, and `isSetupPending()` is true for `setup_pending`
+
 ## [2.2.1] - 2026-12-08
 
 ### Changed

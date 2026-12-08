@@ -160,6 +160,27 @@ final class BatchTest extends TestCase
         $this->assertFalse($batch->isCompleted());
     }
 
+    public function testSetupStatusValuesEmittedByTheApi(): void
+    {
+        $data = $this->sampleBatchArray();
+        $data['status'] = 'pending';
+
+        $data['setup_status'] = 'setup_pending';
+        $pending = Batch::fromArray($data);
+        $this->assertTrue($pending->isSetupPending());
+        $this->assertFalse($pending->isSetupFailed());
+
+        $data['setup_status'] = 'setup_failed';
+        $failed = Batch::fromArray($data);
+        $this->assertTrue($failed->isSetupFailed());
+        $this->assertFalse($failed->isSetupPending());
+
+        $data['setup_status'] = 'ready';
+        $ready = Batch::fromArray($data);
+        $this->assertFalse($ready->isSetupPending());
+        $this->assertFalse($ready->isSetupFailed());
+    }
+
     public function testFromApiResponseMissingDataThrowsApiException(): void
     {
         $this->expectException(\Trydoku\Exception\ApiException::class);

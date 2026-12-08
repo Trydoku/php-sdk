@@ -264,7 +264,7 @@ final class BatchesTest extends TestCase
 
     public function testTerminalFailuresStopPollingWithoutFailedRows(): void
     {
-        foreach ([['failed', 'ready'], ['processing', 'failed']] as [$status, $setupStatus]) {
+        foreach ([['failed', 'ready'], ['processing', 'failed'], ['pending', 'setup_failed']] as [$status, $setupStatus]) {
             $response = json_decode($this->completedBatchJson(), true);
             $response['data']['status'] = $status;
             $response['data']['setup_status'] = $setupStatus;
@@ -333,6 +333,24 @@ final class BatchesTest extends TestCase
 
         $this->assertTrue($batch->isCompleted());
         $this->assertFalse($batch->isSetupPending());
+    }
+
+    public function testWaitForCompletionContinuesWhileApiSetupStatusIsSetupPending(): void
+    {
+        $pending = json_decode($this->completedBatchJson(), true);
+        $pending['data']['status'] = 'pending';
+        $pending['data']['setup_status'] = 'setup_pending';
+
+        $mockHttp = $this->createMock(ClientInterface::class);
+        $mockHttp->expects($this->exactly(2))->method('sendRequest')
+            ->willReturnOnConsecutiveCalls(
+                new Response(200, [], $this->encodeJson($pending)),
+                new Response(200, [], $this->completedBatchJson()),
+            );
+
+        $batch = $this->createBatchesResource($mockHttp)->waitForCompletion('batch-123', intervalMs: 0);
+
+        $this->assertTrue($batch->isCompleted());
     }
 
     public function testGetIncompletePayloadThrowsApiException(): void

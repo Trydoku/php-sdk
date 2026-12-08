@@ -204,7 +204,7 @@ final class Batches
             $batch = $this->get($batchId);
 
             $isTerminal = !$batch->isSetupPending()
-                && ($batch->isCompleted() || $batch->status === 'failed' || $batch->setupStatus === 'failed');
+                && ($batch->isCompleted() || $batch->status === 'failed' || $batch->isSetupFailed());
 
             if ($isTerminal) {
                 return $batch;
