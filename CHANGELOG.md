@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-08
+
+### Changed
+- Republish the 2.2.0 code from corrected repository history; no code changes. Use 2.2.1 instead of 2.1.0 or 2.2.0
+
 ## [2.2.0] - 2026-12-08
 
 ### Added
