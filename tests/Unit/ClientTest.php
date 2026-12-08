@@ -17,7 +17,7 @@ final class ClientTest extends TestCase
 {
     public function testConstructWithStringToken(): void
     {
-        $httpClient = $this->createMock(ClientInterface::class);
+        $httpClient = $this->createStub(ClientInterface::class);
 
         $client = new Client('test-token', httpClient: $httpClient);
 
@@ -26,7 +26,7 @@ final class ClientTest extends TestCase
 
     public function testConstructWithConfigObject(): void
     {
-        $httpClient = $this->createMock(ClientInterface::class);
+        $httpClient = $this->createStub(ClientInterface::class);
         $config = new Config(apiToken: 'test-token');
 
         $client = new Client($config, httpClient: $httpClient);
@@ -40,7 +40,7 @@ final class ClientTest extends TestCase
         ClassDiscovery::setStrategies([]);
         try {
             $factory = new HttpFactory();
-            $client = new Client('fake-token', $this->createMock(ClientInterface::class), $factory, $factory);
+            $client = new Client('fake-token', $this->createStub(ClientInterface::class), $factory, $factory);
             $this->assertInstanceOf(Client::class, $client);
         } finally {
             ClassDiscovery::setStrategies($strategies);
@@ -49,7 +49,7 @@ final class ClientTest extends TestCase
 
     public function testDocumentsReturnsSameInstance(): void
     {
-        $httpClient = $this->createMock(ClientInterface::class);
+        $httpClient = $this->createStub(ClientInterface::class);
         $client = new Client('test-token', httpClient: $httpClient);
 
         $documents1 = $client->documents();
@@ -61,7 +61,7 @@ final class ClientTest extends TestCase
 
     public function testBatchesReturnsSameInstance(): void
     {
-        $httpClient = $this->createMock(ClientInterface::class);
+        $httpClient = $this->createStub(ClientInterface::class);
         $client = new Client('test-token', httpClient: $httpClient);
 
         $batches1 = $client->batches();

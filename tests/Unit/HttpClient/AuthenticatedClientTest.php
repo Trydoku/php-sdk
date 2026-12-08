@@ -40,7 +40,7 @@ final class AuthenticatedClientTest extends TestCase
 
     private function mockHttpClient(Response $response): ClientInterface
     {
-        $mock = $this->createMock(ClientInterface::class);
+        $mock = $this->createStub(ClientInterface::class);
         $mock->method('sendRequest')->willReturn($response);
 
         return $mock;
@@ -69,6 +69,34 @@ final class AuthenticatedClientTest extends TestCase
 
         $client = $this->createClient($mockHttp);
         $client->request('GET', '/test');
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function prefixedBaseUrlProvider(): iterable
+    {
+        yield 'with trailing slash' => ['https://proxy.example.com:8443/proxy/api/v1/'];
+        yield 'without trailing slash' => ['https://proxy.example.com:8443/proxy/api/v1'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('prefixedBaseUrlProvider')]
+    public function testBaseUrlPathPrefixIsPreserved(string $baseUrl): void
+    {
+        $mockHttp = $this->createMock(ClientInterface::class);
+        $mockHttp->expects($this->once())
+            ->method('sendRequest')
+            ->with($this->callback(static fn (RequestInterface $request): bool => (string) $request->getUri()
+                === 'https://proxy.example.com:8443/proxy/api/v1/batches/b1'))
+            ->willReturn(new Response(200, [], '{}'));
+
+        $factory = new HttpFactory();
+        $client = new AuthenticatedClient(
+            httpClient: $mockHttp,
+            requestFactory: $factory,
+            streamFactory: $factory,
+            config: new Config(apiToken: 'test-token', baseUrl: $baseUrl),
+        );
+
+        $client->request('GET', '/batches/b1');
     }
 
     public function testJsonBodyIsSent(): void

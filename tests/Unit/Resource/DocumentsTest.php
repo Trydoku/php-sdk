@@ -19,7 +19,7 @@ final class DocumentsTest extends TestCase
 {
     private function createDocumentsResource(Response $response): Documents
     {
-        $mockHttp = $this->createMock(ClientInterface::class);
+        $mockHttp = $this->createStub(ClientInterface::class);
         $mockHttp->method('sendRequest')->willReturn($response);
 
         $factory = new HttpFactory();

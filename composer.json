@@ -25,13 +25,13 @@
         "php-http/discovery": "^1.19"
     },
     "require-dev": {
-        "guzzlehttp/guzzle": "^7.0",
-        "guzzlehttp/psr7": "^2.0",
-        "phpunit/phpunit": "^11.0",
-        "infection/infection": "^0.29",
-        "php-cs-fixer/shim": "^3.0",
+        "guzzlehttp/guzzle": "^7.0|^8.0",
+        "guzzlehttp/psr7": "^2.0|^3.0",
+        "phpunit/phpunit": "^11.0|^12.0|^13.0",
+        "infection/infection": "^0.29|^0.35",
+        "php-cs-fixer/shim": "^3.95",
         "php-http/mock-client": "^1.6",
-        "phpstan/phpstan": "^2.2",
+        "phpstan/phpstan": "^2.4",
         "squizlabs/php_codesniffer": "^4.0"
     },
     "suggest": {

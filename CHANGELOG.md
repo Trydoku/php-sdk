@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-08
+
+### Added
+- `Config::$allowInsecureLocalHttp` to opt in to plain HTTP for `localhost`, `127.0.0.1`, and `[::1]` during local development
+- PHP 8.5 in the CI matrix
+
+### Security
+- Validate `Config::$baseUrl` before any request is sent: require an absolute HTTPS URL with a host and reject credentials, query strings, fragments, whitespace, and control characters, so the bearer token is never sent over plain HTTP to a remote host
+
+### Changed
+- **Migration:** A `baseUrl` using plain HTTP now throws `InvalidArgumentException`. Switch to HTTPS, or pass `allowInsecureLocalHttp: true` for a local server on `localhost`, `127.0.0.1`, or `[::1]`. The default production URL is unaffected.
+- Allow Guzzle 8, PSR-7 3, PHPUnit 12–13, and Infection 0.35 for development while keeping PHP 8.2 support
+- Exclude PHPStan and PHP_CodeSniffer configuration from distribution archives
+
 ## [2.1.0] - 2026-11-16
 
 ### Added

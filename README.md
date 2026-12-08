@@ -156,10 +156,19 @@ $client = new Client(new Config(
     baseUrl: 'https://www.trydoku.com/api/v1',
 ));
 
+// Local development server over plain HTTP (localhost, 127.0.0.1, or [::1] only)
+$client = new Client(new Config(
+    apiToken: 'YOUR_API_TOKEN',
+    baseUrl: 'http://localhost:8000/api/v1',
+    allowInsecureLocalHttp: true,
+));
+
 // Your own PSR-18 client, with timeouts configured there
 $http = new GuzzleHttp\Client(['timeout' => 60]);
 $client = new Client('YOUR_API_TOKEN', httpClient: $http);
 ```
+
+`baseUrl` must be an absolute HTTPS URL. Custom hosts, ports, and path prefixes are allowed; credentials, query strings, and fragments are rejected with `InvalidArgumentException` before any request is sent, so your token never travels over an unencrypted or misdirected connection.
 
 Timeouts, retries, and proxies belong on the HTTP client you pass in. The SDK does not take a timeout option of its own.
 

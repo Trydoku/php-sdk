@@ -53,7 +53,7 @@ final class BatchesTest extends TestCase
 
     public function testGetBatch(): void
     {
-        $mockHttp = $this->createMock(ClientInterface::class);
+        $mockHttp = $this->createStub(ClientInterface::class);
         $mockHttp->method('sendRequest')
             ->willReturn(new Response(200, [], $this->completedBatchJson()));
 
@@ -69,7 +69,7 @@ final class BatchesTest extends TestCase
     public function testGetRejectsJsonObjectForItemsAndPreservesHttpContext(): void
     {
         $body = '{ "data": {"id":"batch-123", "status":"completed", "setup_status":"ready", "total_items":0, "processed_items":0, "failed_items":0, "created_at":null, "updated_at":null, "links":{"self":"x","zip":null}, "items":{} } }';
-        $mock = $this->createMock(ClientInterface::class);
+        $mock = $this->createStub(ClientInterface::class);
         $mock->method('sendRequest')->willReturn(new Response(202, [], $body));
         try {
             $this->createBatchesResource($mock)->get('batch-123');
@@ -84,7 +84,7 @@ final class BatchesTest extends TestCase
     public function testSchemaErrorTruncatesOversizedDiagnosticBodyWithFlag(): void
     {
         $body = str_repeat(' ', 65540) . '{"data":{"id":"batch-123"}}';
-        $mock = $this->createMock(ClientInterface::class);
+        $mock = $this->createStub(ClientInterface::class);
         $mock->method('sendRequest')->willReturn(new Response(201, [], $body));
         try {
             $this->createBatchesResource($mock)->get('batch-123');
@@ -118,7 +118,7 @@ final class BatchesTest extends TestCase
     public function testDownloadZip(): void
     {
         $zipBinary = "PK\x03\x04fake-zip-content";
-        $mockHttp = $this->createMock(ClientInterface::class);
+        $mockHttp = $this->createStub(ClientInterface::class);
         $mockHttp->method('sendRequest')
             ->willReturn(new Response(200, [], $zipBinary));
 
@@ -135,7 +135,7 @@ final class BatchesTest extends TestCase
             'message' => 'Batch processing is not complete.',
         ]);
 
-        $mockHttp = $this->createMock(ClientInterface::class);
+        $mockHttp = $this->createStub(ClientInterface::class);
         $mockHttp->method('sendRequest')
             ->willReturn(new Response(400, [], $body));
 
@@ -206,7 +206,7 @@ final class BatchesTest extends TestCase
             ],
         ]);
 
-        $mockHttp = $this->createMock(ClientInterface::class);
+        $mockHttp = $this->createStub(ClientInterface::class);
         $mockHttp->method('sendRequest')
             ->willReturn(new Response(200, [], $processingJson));
 
@@ -337,7 +337,7 @@ final class BatchesTest extends TestCase
 
     public function testGetIncompletePayloadThrowsApiException(): void
     {
-        $mockHttp = $this->createMock(ClientInterface::class);
+        $mockHttp = $this->createStub(ClientInterface::class);
         $mockHttp->method('sendRequest')->willReturn(new Response(200, [], '{"message":"ok"}'));
         $batches = $this->createBatchesResource($mockHttp);
 
